@@ -10,10 +10,7 @@ Following are the mandatory software to compile SORT:
 Compiling on Windows with Visual Studio project is relatively easy. Just generate the solution file and open it with the correct version of Visual Studio.
 
 # Mac OS
-There are two ways to build the project on Mac OS.
-* Generate XCode project. This is similar with the process on Windows except that it only works on Mac.
-* Generate makefile. And build it in terminal. It is strongly suggest to use VSCode to build the project because it provides unified working experience on multiple platforms.
-
+Before compiling SORT, run 'getdep_linux.sh' in the root folder to download the dependencies. It will fail to compile otherwise.
 There are several ways to compile SORT on Mac.
 * XCode.
 Start CMake pick the SORT root folder as source code folder, not the 'src' folder in the root folder. For the second option 'Where to build the binaries', it is suggested to use '_out' because Git will ignore this folder with SORT settings, although all paths work well.
