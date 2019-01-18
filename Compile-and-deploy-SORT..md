@@ -17,14 +17,14 @@ This is set 'Release' by default. Choose 'Debug' if you want to generate a debug
 This is a very performance sensitive option. It is turned on by default. However, it is totally fine to disable profiling feature in SORT because this will be a pretty big performance issue for reasonable complex scene rendering.
 * **SORT_ENABLE_STATS**  
 This will enable SORT to output some statistics information after running SORT. It is also turned on by default.
-This feature has very limited impact on rendering performance. Leaving it on should be generally fine. However, it is also fine to turned it off if there is no need to check the statistics data after rendering.
+This feature has very limited impact on rendering performance. Leaving it on should be generally fine. However, it is also fine to turn it off if there is no need to check the statistics data after rendering.
 
 ## Download Dependencies before Compiling
-SORT uses thirdparty library that is not deployed with the source code together. In order to compile SORT successfully, it is mandatory to download the dependencies before compiling. Otherwise, it will have trouble locating the library, leading to error in CMake generation.
+SORT uses a third-party library that is not deployed with the source code together. In order to compile SORT successfully, it is mandatory to download the dependencies before compiling. Otherwise, it will have trouble locating the library, leading to the error in CMake generation.
 
-To download the dependency files, run 'getdep_linux.sh' or 'getdep_win.ps1' to retrieve it. However, if the script doesn't work somehow, it is also fine to download the file from '45.63.123.194' directly. It is necessary to make sure the platform matches the target platform it runs on. The exact folder to put the dependencies should be 'dependencies' in the root folder. It should look like this SORT_Root/dependencies/easy_profiler/(bin/lib/include).
+To download the dependency files, run 'getdep_linux.sh' or 'getdep_win.ps1' to retrieve it. However, if the script doesn't work somehow, it is also fine to [download](45.63.123.194) the file directly. It is necessary to make sure the platform matches the target platform it runs on. The exact folder to put the dependencies should be 'dependencies' in the root folder. It should look like this SORT_Root/dependencies/easy_profiler/(bin/lib/include).
 
-The last resort is to compile the library by yourself. The source code of this project is [https://github.com/yse/easy_profiler](here). This is not suggested to compile the source code of easy_profiler due to potential changes in different version may cause unknown problems in SORT. The pre-compiled ones are more desired than compiling it by yourself.
+The last resort is to compile the library with [source code](https://github.com/yse/easy_profiler) by yourself. This is not suggested to compile the source code of easy_profiler due to potential changes in different version may cause unknown problems in SORT. The pre-compiled ones are more desired than compiling it by yourself.
 
 ## Windows
 Compiling on Windows with Visual Studio project is relatively easy. Just generate the solution file and open it with the correct version of Visual Studio.
