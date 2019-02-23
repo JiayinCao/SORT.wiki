@@ -1,1 +1,0 @@
-Please check out [SORT main page](https://jerrycao1985.github.io/SORT/) fur further detail.
