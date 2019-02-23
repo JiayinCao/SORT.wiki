@@ -1,1 +1,1 @@
-Please check out [this page](https://jerrycao1985.github.io/SORT/) fur further detail.
+Please check out [SORT main page](https://jerrycao1985.github.io/SORT/) fur further detail.
