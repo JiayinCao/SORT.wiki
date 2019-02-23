@@ -7,7 +7,7 @@ C:\Program Files\Blender\2.79\scripts\addons
 * **Ubuntu**  
 /home/$user/blender/2.79/scripts/addons/
 
-Depending the exact version of Blender, the above paths could be slightly different. However, the paths should be very similar with them.
+Depending on the exact version of Blender, the above paths could be slightly different. However, the paths should be very similar with them.
 
 # Activate SORT in Blender
 After compiling SORT with source code, there should be a binary folder with the name 'bin' in SORT root folder. Usually, the binary is named 'sort_r' for release version build and 'sort_d' for debugging version build. It is also fine to generate or copy the binary to any other desired folder with other binary file names.
