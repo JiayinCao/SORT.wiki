@@ -2,6 +2,7 @@
   - Basic support of blender 2.8
   - Enhanced material system with grouped node supported
   - Exposed parameters in materials
+  - Polished the implementation of Blender 2.7x plugin
 
 - DreamWork Fabric BRDF ( 2019.6 )
 
