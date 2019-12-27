@@ -1,3 +1,7 @@
+- Refreshed Website ( 2019.11 )
+
+- Subsurface Scattering ( 2019.7 - 2019.11 )
+
 - Blender 2.8 ( 2019.7 )
   - Basic support of blender 2.8
   - Enhanced material system with grouped node supported
