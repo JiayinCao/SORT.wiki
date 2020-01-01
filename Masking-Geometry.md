@@ -1,0 +1,3 @@
+Geometry masking, or translucent material, is a commonly available feature in real-time rendering, which could easily be implemented by discarding pixels in pixel shader. It greatly reduces the requirement of complexity of geometries in certain scenes, like forests.
+
+Given the extra simplicity gained in geometry detail, offline renderer also provides similar features. In order to support this feature, I investigated the solution of this feature in two different renderers, PBRT, and Cycles.
