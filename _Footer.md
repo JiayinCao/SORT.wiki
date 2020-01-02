@@ -1,1 +1,1 @@
-test footer
+Copyright© 2011-2020 Jiayin Cao. All rights reserved.
