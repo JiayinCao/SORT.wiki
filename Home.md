@@ -1,1 +1,1 @@
-Welcome to the SORT wiki!
+SORT wiki is a platform where I mostly use to put down some notes during learning.
