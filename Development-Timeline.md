@@ -1,3 +1,5 @@
+- Transparent Material ( 2020.1 )
+
 - Refreshed Website ( 2019.12 )
 
 - Subsurface Scattering ( 2019.7 - 2019.11 )
