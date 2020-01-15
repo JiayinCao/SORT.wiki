@@ -32,3 +32,9 @@ The cache of this algorithm is the potential inefficiency of duplicated intersec
 
 Regardless efficiency of the algorithm, it does solve the problem. There might be more complex details implemented in Cycles not mentioned. Since it is good enough for me to get the ball rolling, it should be good enough for me until it becomes the performance bottleneck.
 
+# Solution in SORT
+In order to be better aligned with Cycles since it also works in Blender, I decided to support Semi-transparency the same way Cycles works. This gives me the benefit of potential converting from Cycles scene in the future.
+
+With the introduction of transparency, there is a few things done
+- Visibility no longer returns a binary value, but a value goes from 0 to 1 per color channel. Future volumetric rendering code could potentially use the same code infrastructure to evaluate the volume attenuation.
+- Shadow calculation is a lot more complex than before. Because shadow ray needs to be traced repeatedly until a solid opaque primitive is hit. In case of transparent material, this does introduce a bit of extra cost, which is innevitable to support this feature. But there is a separate branch that handles most opaque intersection case that brings the gap in term of performance of these two to literally nothing.
