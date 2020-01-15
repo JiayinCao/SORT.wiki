@@ -1,4 +1,4 @@
 * [Home](https://github.com/JiayinCao/SORT/wiki)
 * [Development Timeline](https://github.com/JiayinCao/SORT/wiki/Development-Timeline)
-* Features
+* Development Dairy
   * [Masking Geometry](https://github.com/JiayinCao/SORT/wiki/Masking-Geometry)
