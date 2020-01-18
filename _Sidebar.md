@@ -1,4 +1,7 @@
 * [Home](https://github.com/JiayinCao/SORT/wiki)
 * [Development Timeline](https://github.com/JiayinCao/SORT/wiki/Development-Timeline)
 * Development Dairy
+  * [Volumetric Rendering](https://github.com/JiayinCao/SORT/wiki/Volumetric-Rendering)
   * [Masking Geometry](https://github.com/JiayinCao/SORT/wiki/Masking-Geometry)
+  * [Subsurface Scattering]()
+  
