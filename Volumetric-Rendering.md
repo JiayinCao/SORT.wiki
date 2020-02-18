@@ -15,3 +15,23 @@ PBRT is a well-known ray tracing solution and it is fully open-source. Its solut
 In a nutshell, PBRT's solution is a robust and simple one.
 
 Each primitive may attach up to two mediums, with each of the two on each side of the primitive. The advantage of this solution is that it allows asset authors to define complex volume setup which could not be easily achieved by Cycles (I'm not entirely sure of this though. ). Imagine there is a bottle of coke, the coke itself could be a volume, there could be bubbles inside the volume. By setting the outside of the bubble primitives having the same volume with the inside volume of the water primitives and the inside of the bubble primitives with no medium, it is possible to achieve vacuum in a volume. However, there is a catch by providing this flexibility, which is to enable asset authors to make invalid assets that don't converge to anything.
+
+PBRT provides a feature to attach a camera or light to a volume, in a sense that the camera/light is fully inside the volume. This might sound like a good idea at the beginning. However, it doesn't provide the flexibility of area light being partially inside a volume, which greatly limits the flexibility of its usage. And also it does require the asset authors to carefully set up the lights and cameras correctly to avoid mistakes.
+
+Instead of keeping a container of existed volumes, PBRT holds the volume structure in the ray data structure, which is simple. However, with only one single volume pointer, it only allows one single volume at a time. It, unfortunately, doesn't support multiple volumes overlapping with each other.
+
+In summary, PBRT does have solid implementation of volumetric rendering, especially the mathematics part. However, there is quite some space to improve it to achieve more practical solutions to be more productive.
+
+## Cycles
+Cycles, as a productional renderer, has more sophisticated solutions in term of volumetric rendering.
+
+Instead of attaching two volumes to a primitive, it only allows us to specify the volume inside the surface. That said, there is very little control of what is outside the primitive. This, in general, results in a much easier workflow because the risk of making an invalid scene is way lower than PBRT's solution. And also there is probably no way to make the bottle of coke scene mentioned above.
+
+Cycles does maintain a list of volumes, which it calls VolumeStack. Though, being called as a stack, it is by no means a stack. Imagine there are two volumes only partially overlapping with each other, without one of them being fully inside the other, we could end up with the volume stack being operated like this
+1. Push Volume A
+2. Push Volume B
+3. Pop Volume A
+4. Pop Volume B
+
+This is by no means a stack behavior. Since it is content dependent, the so-called volumestack is more of a generic container than a standard stack. This behavior may remind us of a hash table at the beginning, with the id of the volume being the key and the volume itself being the value. Adding and removing volume can be easily done in O(1) time. However, since we don't expect too many volumes to overlap simultaneously, a standard array is probably better than a hash table since hash function is also not free. Cycles only supports up to 32 volumes overlapping simultaneously at the time of this wiki being written, this is generally good enough for most of the practical scene.
+
