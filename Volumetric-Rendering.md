@@ -9,7 +9,7 @@ With the following are questions in mind, this wiki is more of an analysis of ex
 * What if there is ray leak through a volume with an incorrect volume attached
 * How to handle overlapped volumes
 
-## PBRT
+# PBRT
 PBRT is a well-known ray tracing solution and it is fully open-source. Its solution to the above problems will be briefly mentioned here.
 
 In a nutshell, PBRT's solution is a robust and simple one.
@@ -22,7 +22,7 @@ Instead of keeping a container of existed volumes, PBRT holds the volume structu
 
 In summary, PBRT does have solid implementation of volumetric rendering, especially the mathematics part. However, there is quite some space to improve it to achieve more practical solutions to be more productive.
 
-## Cycles
+# Cycles
 Cycles, as a productional renderer, has more sophisticated solutions in term of volumetric rendering.
 
 Instead of attaching two volumes to a primitive, it only allows us to specify the volume inside the surface. That said, there is very little control of what is outside the primitive. This, in general, results in a much easier workflow because the risk of making an invalid scene is way lower than PBRT's solution. And also there is probably no way to make the bottle of coke scene mentioned above.
@@ -37,4 +37,4 @@ This is by no means a stack behavior. Since it is content dependent, the so-call
 
 There is no way to attach the camera with a volume to indicate the camera is actually inside the volume. The cool thing about Cycles is that it can automatically restore its volumestack based on the position of the point being evaluated at. The way it works is very straightforward, it shoots a ray from the point along any direction. During any intersection that has volume attached, it will apply the volumes in a reversed way. This does require all volumes have water-proof geometric proxy, which has to be true for the algorithm to converge anyway. With a bit extra cost incurred, this solution is much robust in a way that there is no way to set up 'wrong' camera volume.
 
-Technically speaking, rays from lights can also be done the same way with rays shoot from cameras. However, a smarter idea that Cycles adopts is that since the mediumstack is known at the point to be shaded, instead of shooting rays from light sources, it chooses to shot rays from the point to be shaded to the light source, with the mediumstack updated gradually, this totally eliminates the need to shoot a separate ray to restore its medium stack at the sampled light source point. Please note that shooting rays from the shaded point to light doesn't mean it can only sample BSDF, but no sampling from light. We can still do multiple importance sampling as we do normally, except that when shadow ray is traced, it always starts from the shaded point.
+Technically speaking, rays from lights can also be done the same way with rays shoot from cameras. However, a smarter idea that Cycles adopts is that since the mediumstack is known at the point to be shaded, instead of shooting rays from light sources, it chooses to shot rays from the point to be shaded to the light source, with the mediumstack updated gradually, this totally eliminates the need to shoot a separate ray to restore its medium stack at the sampled light source point. Please note that shooting rays from the shaded point to light doesn't mean it can only sample BSDF, but no sampling from light. We can still do multiple importance sampling as we do normally, except that when shadow ray is traced, it always starts from the shaded point. The beauty of this solution is that it automatically supports light partially inside a volume, it even supports light crossing multiple volumes, with some of them being overlapped.
