@@ -1,1 +1,1 @@
-The algorithm is already done, I need to update this wiki page later.
+This [blog](https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/) of mine has all the details in it.
