@@ -25,4 +25,9 @@ And also, since I didn't have any task system experience, I would prefer to use 
 
 In terms of performance, there is probably still context switching under the hood and this is not exactly what I would like to see. But this should be good enough until I have a good reason to yield in the middle of a render task, like texture cache miss.
 
-Another minor problem is that there seems no way for this task system to take over the main thread, so I will have to workaround it to make sure main thread is not taking too much resources.
+Another minor problem is that there seems no way for this task system to take over the main thread, so I will have to workaround it to make sure main thread is not taking too many resources.
+
+Despite the problems, this will be still better and more flexible than the first task system I implemented since I can do the following things
+- Spawn a task in the middle of a task
+- Wait in the middle of a task
+So this should be good enough for now.
