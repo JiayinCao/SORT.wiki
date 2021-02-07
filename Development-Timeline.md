@@ -1,4 +1,6 @@
 - Socket IPC ( 2021.1 )
+  - Support Tev in SORT
+  - Blender talks to SORT through sockets, not shared memory anymore.
 
 - Volumetric Rendering ( 2020.2 - 2020.3 )
 
