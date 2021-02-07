@@ -22,3 +22,7 @@ I would like to introduce a job concept to encapsulate all of the image generati
 In the beginning, I thought I could implement a task system based on Fiber by myself, which is totally feasible and not too much work. But it seemed that by the time this was planned, Fiber was not properly supported through Mac OS's interface.
 
 And also, since I didn't have any task system experience, I would prefer to use another library so that I can get a feel of how other people implemented it. After some research, I found this [Google project](https://github.com/google/marl) pretty attractive, it is not exactly what I want, but close enough for me to consider using it for now. I'm only making an offline renderer, not a game engine, the task interaction is very limited before there is a texture cache system, so this should generally be fine.
+
+In terms of performance, there is probably still context switching under the hood and this is not exactly what I would like to see. But this should be good enough until I have a good reason to yield in the middle of a render task, like texture cache miss.
+
+Another minor problem is that there seems no way for this task system to take over the main thread, so I will have to workaround it to make sure main thread is not taking too much resources.
